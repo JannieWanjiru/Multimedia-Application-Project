@@ -1,22 +1,88 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Explore Kenya - Home</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Kenya: Virtual Tourism Experience</title>
+
+  <!-- 🔹 Your Theme Variables -->
+  <style>
+    :root {
+      --color_41: #FF6B6B;
+      --color_17: #FFD93D;
+      --color_5:  #6BCB77;
+      --color_31: #4D96FF;
+    }
+  </style>
+
+  <!-- 🔹 Animated Background CSS -->
+  <style>
+    /* 🌈 Background Animation */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    .animated-background {
+      background: linear-gradient(
+        45deg,
+        var(--color_41),
+        var(--color_17),
+        var(--color_5),
+        var(--color_31)
+      );
+      background-size: 400% 400%;
+      animation: bgAnimation 12s ease infinite;
+      min-height: 100vh; /* full page */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white; /* text color */
+      text-align: center;
+      padding: 40px;
+    }
+
+    @keyframes bgAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Optional: make headings pop */
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    p {
+      font-size: 1.5rem;
+      max-width: 600px;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
 
-<header class="hero">
-    <video autoplay muted loop class="bg-video">
-        <source src="videos/kenya.mp4" type="video/mp4">
-    </video>
-
-    <div class="hero-text fade-in">
-        <h1 class="slide-down">Explore Kenya</h1>
-        <p class="fade-in">A Virtual Tourism Experience</p>
-        <a href="destinations.html" class="btn">Start Exploring</a>
-    </div>
-</header>
+  <!-- 🔹 Animated Background Section -->
+  <section class="animated-background">
+    <h1>Explore Kenya: Virtual Tourism Experience</h1>
+    <p>Discover Kenya’s top travel destinations, cultural experiences, and hidden gems—all in one immersive journey!</p>
+  <div class="nav-links">
+        <!-- Navigation Added -->
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="culture.html">Culture</a>
+        <a href="virtualtours.html">Virtual Tours</a>
+        <a href="about.html">About</a>
+      </div>
+</section>
+ 
 
 </body>
 </html>

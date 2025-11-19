@@ -1,18 +1,133 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>About The Project</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Explore Kenya</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+
+    /* Left side: Animated shapes */
+    .animation-container {
+      position: relative;
+      width: 50%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b3c40;
+    }
+
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.7;
+      mix-blend-mode: screen;
+      animation: move 25s infinite alternate ease-in-out;
+    }
+
+    /* Different shapes with colors, sizes, positions */
+    .shape1 { width: 250px; height: 250px; background: #6fcf97; top: 10%; left: 15%; animation-duration: 30s; }
+    .shape2 { width: 180px; height: 180px; background: #56ccf2; top: 50%; left: 35%; animation-duration: 28s; }
+    .shape3 { width: 220px; height: 220px; background: #f2994a; top: 70%; left: 60%; animation-duration: 26s; }
+    .shape4 { width: 200px; height: 200px; background: #f2c94c; top: 30%; left: 75%; animation-duration: 32s; }
+    .shape5 { width: 160px; height: 160px; background: #eb5757; top: 60%; left: 50%; animation-duration: 24s; }
+
+    @keyframes move {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(50px, -30px) rotate(180deg); }
+      100% { transform: translate(-20px, 40px) rotate(360deg); }
+    }
+
+    /* Right side: Black panel with content */
+    .content-container {
+      width: 50%;
+      height: 100%;
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 40px;
+      text-align: left;
+    }
+
+    .content-container h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .content-container p {
+      font-size: 1.3rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    /* Navigation links */
+    .nav-links a {
+      display: inline-block;
+      color: #56ccf2;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #f2994a;
+    }
+
+    @media (max-width: 1024px) {
+      .container { flex-direction: column; }
+      .animation-container, .content-container { width: 100%; height: 50%; }
+      .content-container { align-items: center; text-align: center; padding: 20px; }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <!-- Animated left side -->
+    <div class="animation-container">
+      <div class="shape shape1"></div>
+      <div class="shape shape2"></div>
+      <div class="shape shape3"></div>
+      <div class="shape shape4"></div>
+      <div class="shape shape5"></div>
+    </div>
 
-<h1 class="section-title slide-in">About This Project</h1>
-
-<p class="fade-in text-box">
-    This website is a multimedia project designed to showcase Kenya’s landscapes,
-    wildlife, cultures, and tourism experiences using images, videos, audio, text, 
-    and animations.
-</p>
-
+    <!-- Black right side with content -->
+    <div class="content-container">
+      <h1>Explore Kenya</h1>
+      <p>
+        This website is a multimedia project designed to showcase potential tourists the amazing sites
+        to visit in Kenya. Experience virtual tours, explore top destinations, and immerse yourself in
+        Kenya's rich culture and natural beauty.
+      </p>
+      <div class="nav-links">
+        <!-- Navigation Added -->
+    <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="culture.html">Culture</a>
+        <a href="virtualtours.html">Virtual Tours</a>
+        <a href="about.html">About</a>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
