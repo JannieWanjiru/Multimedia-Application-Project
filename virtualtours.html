@@ -1,43 +1,214 @@
 <!DOCTYPE html>
-<!-- Navigation Added -->
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="destinations.html">Destinations</a>
-<a href="culture.html">Culture</a>
-<a href="virtualtours.html">Virtual Tours</a>
-<a href="about.html">About</a>
-</nav>
-
-
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Tours – Explore Kenya</title>
+  <!-- Favicon-->
+  <link rel="icon" type="image/jpg" href="images/favicon.jpg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b3c40;
+      color: #fff;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav a {
+      color: #56ccf2;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #f2994a;
+    }
+
+    .container {
+      width: 100%;
+      padding: 120px 40px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      position: relative;
+      height: 260px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #111;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+      filter: brightness(80%);
+    }
+
+    .card:hover img {
+      transform: scale(1.15);
+      filter: brightness(60%);
+    }
+
+    .card-title {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.5s;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card:hover .card-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-title a {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .card-title a:hover {
+      color: #f2994a;
+    }
+
+    /* Glow border animation */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(130deg, #eb5757, #56ccf2, #f2c94c, #6fcf97);
+      background-size: 400% 400%;
+      animation: borderGlow 8s infinite linear;
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+  </style>
 </head>
 <body>
 
+  <!-- Navigation -->
+  <header>
+    <h1>Explore Kenya – Virtual Tours</h1>
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="culture.html">Culture</a>
+        <a href="virtualtours.html">Virtual Tours</a>
+        <a href="about.html">About</a>
+    </div>
+  </header>
 
-<h1 class="section-title slide-in">Virtual Tours</h1>
+  <div class="container">
+    <div class="grid">
 
+      <!-- Maasai Mara -->
+      <div class="card">
+        <img src="images/masai-mara.jpg" alt="Maasai Mara">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/WvACsOWpGfU" target="_blank">Maasai Mara Tour</a>
+        </div>
+      </div>
 
-<div class="video-container fade-in">
-<video controls width="600">
-<source src="videos/kenya_tour.mp4" type="video/mp4">
-</video>
-</div>
+      <!-- Diani Beach -->
+      <div class="card">
+        <img src="images/download.jpg" alt="Diani Beach">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/Sv4oiHOrhE4" target="_blank">Diani Beach Tour</a>
+        </div>
+      </div>
 
+      <!-- Mt. Kenya -->
+      <div class="card">
+        <img src="images/mt_kenya.jpg" alt="Mt Kenya">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/K7Nr841N7n0" target="_blank">Mt. Kenya Trek</a>
+        </div>
+      </div>
 
-<!-- Interactive Kenya Map -->
-<h2 class="section-title slide-in">Explore Locations</h2>
-<div class="map-container fade-in">
-<img src="images/kenya_map.png" class="kenya-map">
+      <!-- Amboseli -->
+      <div class="card">
+        <img src="images/Amboseli.webp" alt="Amboseli">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/iNVr2wUaouc" target="_blank">Amboseli National Park</a>
+        </div>
+      </div>
 
+      <!-- Nairobi City -->
+      <div class="card">
+        <img src="images/Nairobi-Scenery.webp" alt="Nairobi">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/2SRSChR_N8k" target="_blank">Nairobi City Tour</a>
+        </div>
+      </div>
 
-<img src="images/mara_icon.png" class="map-icon" style="top:40%; left:30%;" onclick="openLocation('Maasai Mara')">
-<img src="images/diani_icon.png" class="map-icon" style="top:80%; left:60%;" onclick="openLocation('Diani Beach')">
-<img src="images/mtkenya_icon.png" class="map-icon" style="top:20%; left:50%;" onclick="openLocation('Mt. Kenya')">
-</div>
+      <!-- Lake Nakuru -->
+      <div class="card">
+        <img src="images/lake nakuru.jpg" alt="Lake Nakuru">
+        <div class="card-title">
+          <a href="https://www.youtube.com/embed/7wu282323hA" target="_blank">Lake Nakuru Safari</a>
+        </div>
+      </div>
 
+    </div>
+  </div>
 
 </body>
 </html>

@@ -1,41 +1,225 @@
 <!DOCTYPE html>
-<!-- Navigation Added -->
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="destinations.html">Destinations</a>
-<a href="culture.html">Culture</a>
-<a href="virtualtours.html">Virtual Tours</a>
-<a href="about.html">About</a>
-</nav>
-
-
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Culture – Explore Kenya</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpg" href="images/favicon.jpg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b3c40;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+
+    .nav a {
+      color: #56ccf2;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #f2994a;
+    }
+
+    /* Page section */
+    .section {
+      padding: 140px 40px 60px;
+      text-align: center;
+    }
+
+    .title {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 10px black;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      margin-bottom: 40px;
+      opacity: 0.9;
+    }
+
+    /* Audio Cards */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      justify-items: center;
+    }
+
+    .audio-card {
+      background: #124f53;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      transition: 0.4s;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .audio-card:hover {
+      transform: translateY(-8px);
+      background: #14666c;
+    }
+
+    .audio-thumbnail {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    .audio-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .audio-description {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 15px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .play-btn {
+      display: inline-block;
+      padding: 10px 18px;
+      background: #ff0000;
+      color: white;
+      font-size: 16px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .play-btn:hover {
+      background: #c40000;
+    }
+
+    /* Background shapes */
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.25;
+      animation: float 8s infinite alternate ease-in-out;
+      z-index: -1;
+    }
+
+    .shape1 { width: 220px; height: 220px; background: #ff7f50; top: 130px; left: 50px; animation-duration: 9s; }
+    .shape2 { width: 300px; height: 300px; background: #6fcf97; top: 500px; right: 40px; animation-duration: 11s; }
+    .shape3 { width: 260px; height: 260px; background: #f2c94c; bottom: 80px; left: 250px; animation-duration: 13s; }
+
+    @keyframes float {
+      from { transform: translateY(0px) rotate(0deg); }
+      to   { transform: translateY(-40px) rotate(18deg); }
+    }
+
+  </style>
 </head>
+
 <body>
 
+  <!-- Background Shapes -->
+  <div class="shape shape1"></div>
+  <div class="shape shape2"></div>
+  <div class="shape shape3"></div>
 
-<h1 class="section-title slide-in">Kenyan Culture & Traditions</h1>
+  <!-- Navigation -->
+  <header>
+    <h1>Kenyan Culture</h1>
+    <div class="nav">
+      <a href="index.html">Home</a>
+      <a href="destinations.html">Destinations</a>
+      <a href="culture.html">Culture</a>
+      <a href="virtualtours.html">Virtual Tours</a>
+      <a href="about.html">About</a>
+    </div>
+  </header>
 
+  <!-- Main Content -->
+  <div class="section">
+    <div class="title">Listen to Kenya’s Cultural Sounds</div>
+    <div class="subtitle">
+      Experience traditional music, Maasai chants, and Nairobi Matatu stage ambience.
+    </div>
 
-<section class="culture fade-in">
-<h2 class="bounce">Traditional Dances</h2>
-<video controls width="400">
-<source src="videos/dance.mp4" type="video/mp4">
-</video>
+    <div class="audio-grid">
 
+      <!-- Traditional Kenyan Music (YouTube) -->
+      <div class="audio-card">
+        <img class="audio-thumbnail" src="images/drums.jpg" alt="African Music">
+        <div class="audio-title">Traditional Kenyan Music</div>
+        <div class="audio-description">Rhythmic African beats and cultural harmonies.</div>
+        <a class="play-btn" href="https://www.youtube.com/watch?v=anli6AYKGnk&list=RDanli6AYKGnk&start_radio=1" target="_blank">
+          ▶ Play Audio
+        </a>
+      </div>
 
-<h2 class="pulsate">Traditional Music</h2>
-<audio controls>
-<source src="audio/traditional.mp3" type="audio/mp3">
-</audio>
+      <!-- Maasai Traditional Chant (YouTube) -->
+      <div class="audio-card">
+        <img class="audio-thumbnail" src="images/maasai.jpg" alt="Maasai Music">
+        <div class="audio-title">Maasai Traditional Chant</div>
+        <div class="audio-description">Experience the iconic Maasai ceremonial singing and jumping chants.</div>
+        <a class="play-btn" href="https://www.youtube.com/watch?v=SzTyn3qxi8s" target="_blank">
+          ▶ Play Audio
+        </a>
+      </div>
 
+      <!-- Matatu Stage Ambience (Local) -->
+      <div class="audio-card">
+        <img class="audio-thumbnail" src="images/matatu.jpg" alt="Matatu Stage">
+        <div class="audio-title">Matatu Stage Ambience</div>
+        <div class="audio-description">
+          Hear the lively sounds of Nairobi matatu conductors, passengers, and buses.
+        </div>
+        <audio controls>
+          <source src="audio/matatu.mp3" type="audio/mp3">
+          Your browser does not support the audio element.
+          
+        </audio>
+      </div>
+       <p style="margin-top:10px; font-size:14px; opacity:0.8;">
+        Source: FreeSound – Public Domain (Matatu Stage Ambience), YouTube (Maasai Traditional chants and Kenyan Tribe dancing and singing)
+      </p>
 
-<h2 class="rotate">Popular Foods</h2>
-<img src="images/ugali.jpg" class="zoom-img">
-</section>
-
+    </div>
+  </div>
 
 </body>
 </html>

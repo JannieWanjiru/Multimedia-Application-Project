@@ -1,48 +1,189 @@
 <!DOCTYPE html>
-<!-- Navigation Added -->
-<nav class="nav">
-<a href="index.html">Home</a>
-<a href="destinations.html">Destinations</a>
-<a href="culture.html">Culture</a>
-<a href="virtualtours.html">Virtual Tours</a>
-<a href="about.html">About</a>
-</nav>
-
-
-<html>
+<html lang="en">
 <head>
-<title>Kenya Destinations</title>
-<link rel="stylesheet" href="css/style.css">
-<script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations – Explore Kenya</title>
+  <!-- Favicon-->
+   <link rel="icon" type="image/jpg" href="images/favicon.jpg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b3c40;
+      color: #fff;
+    }
+
+    header {
+      width: 100%;
+      padding: 20px 40px;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .nav a {
+      color: #56ccf2;
+      text-decoration: none;
+      margin-left: 25px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #f2994a;
+    }
+
+    .container {
+      width: 100%;
+      padding: 120px 40px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      position: relative;
+      height: 260px;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: #111;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+      filter: brightness(80%);
+    }
+
+    .card:hover img {
+      transform: scale(1.15);
+      filter: brightness(60%);
+    }
+
+    .card-title {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 3;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: 0.5s;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .card:hover .card-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Glow border animation */
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      padding: 2px;
+      background: linear-gradient(130deg, #eb5757, #56ccf2, #f2c94c, #6fcf97);
+      background-size: 400% 400%;
+      animation: borderGlow 8s infinite linear;
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes borderGlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+  </style>
+
 </head>
 <body>
 
+  <!-- Navigation -->
+  <header>
+    <h1>Explore Kenya – Destinations</h1>
+    <div class="nav">
+        <a href="index.html">Home</a>
+        <a href="destinations.html">Destinations</a>
+        <a href="culture.html">Culture</a>
+        <a href="virtualtours.html">Virtual Tours</a>
+        <a href="about.html">About</a>
+    </div>
+  </header>
 
-<h1 class="section-title slide-in">Top Destinations in Kenya</h1>
+  <div class="container">
+    <div class="grid">
+      
+      <!-- Maasai Mara -->
+      <div class="card">
+        <img src="images/masai-mara.jpg" alt="Maasai Mara">
+        <div class="card-title">Maasai Mara</div>
+      </div>
 
+      <!-- Diani Beach -->
+      <div class="card">
+        <img src="images/download.jpg" alt="Diani Beach">
+        <div class="card-title">Diani Beach</div>
+      </div>
 
-<div class="gallery">
-<div class="card fade-in zoom">
-<img src="images/maasai_mara.jpg">
-<h3 class="bounce">Maasai Mara</h3>
-<audio controls>
-<source src="audio/mara_guide.mp3" type="audio/mp3">
-</audio>
-</div>
+      <!-- Mt. Kenya -->
+      <div class="card">
+        <img src="images/mt_kenya.jpg" alt="Mt Kenya">
+        <div class="card-title">Mt. Kenya</div>
+      </div>
 
+      <!-- Amboseli -->
+      <div class="card">
+        <img src="images/Amboseli.webp" alt="Amboseli">
+        <div class="card-title">Amboseli National Park</div>
+      </div>
 
-<div class="card fade-in rotate">
-<img src="images/mt_kenya.jpg">
-<h3>Mt. Kenya</h3>
-</div>
+      <!-- Nairobi City -->
+      <div class="card">
+        <img src="images/Nairobi-Scenery.webp" alt="Nairobi">
+        <div class="card-title">Nairobi City</div>
+      </div>
 
+      <!-- Lake Nakuru -->
+      <div class="card">
+        <img src="images/lake nakuru.jpg" alt="Lake Nakuru">
+        <div class="card-title">Lake Nakuru</div>
+      </div>
 
-<div class="card fade-in pulsate">
-<img src="images/diani.jpg">
-<h3>Diani Beach</h3>
-</div>
-</div>
-
+    </div>
+  </div>
 
 </body>
 </html>
